@@ -1,27 +1,35 @@
 { lib, ... }:
 
 {
+  # ── Documentation ───────────────────────────────────────
   documentation.enable = false;
   documentation.doc.enable = false;
   documentation.info.enable = false;
   documentation.man.enable = false;
   documentation.nixos.enable = false;
-  environment.defaultPackages = [ ];
-  programs.command-not-found.enable = false;
   programs.less.lessopen = null;
+
+  # ── Base ────────────────────────────────────────────────
+  environment.defaultPackages = [ ];
+  environment.stub-ld.enable = false;
+  programs.command-not-found.enable = false;
   boot.enableContainers = false;
-  services.logrotate.enable = false;
-  services.udisks2.enable = lib.mkForce false;
-  services.speechd.enable = false;
-  xdg.autostart.enable = lib.mkForce false;
+  systemd.coredump.enable = false;
+  services.journald.settings.Journal.SystemMaxUse = "100M";
+
+  # ── XDG ─────────────────────────────────────────────────
+  xdg.autostart.enable = true;
   xdg.icons.enable = lib.mkForce false;
   xdg.mime.enable = lib.mkForce false;
   xdg.sounds.enable = lib.mkForce false;
 
-  environment.stub-ld.enable = false;
-  systemd.coredump.enable = false;
-  services.journald.extraConfig = "SystemMaxUse=100M";
+  # ── Services ────────────────────────────────────────────
+  services.speechd.enable = false;
+  services.logrotate.enable = false;
+  services.udisks2.enable = lib.mkForce false;
 
+  # ── Nix ─────────────────────────────────────────────────
+  nixpkgs.config.allowUnfree = true;
   nix.settings.auto-optimise-store = true;
   nix.gc = {
     automatic = true;

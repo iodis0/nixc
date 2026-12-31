@@ -6,36 +6,56 @@
     ./trim.nix
   ];
 
-  # ── Boot ────────────────────────────────────────────────
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 5;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # ── Packages ────────────────────────────────────────────
+  environment.systemPackages = with pkgs; [
+    firefox brightnessctl
+    appimage-run bluetui
+    git lutris arduino-ide
+  ];
 
-  # ── Network ─────────────────────────────────────────────
-  networking.hostName = "nixos";
-  time.timeZone = "Asia/Ho_Chi_Minh";
+  # ── Input Method ────────────────────────────────────────
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [ fcitx5-lotus ];
+  };
+
+  # ── Desktop ─────────────────────────────────────────────
+  services.xserver = { 
+    enable = true;
+    displayManager.startx.enable = true;
+    desktopManager.lxqt.enable = true;
+  };
+  security.pam.services.xscreensaver.enable = true;
 
   # ── User ────────────────────────────────────────────────
   users.users.iodis = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "video" "audio" ];
-    initialPassword = "1";
+    extraGroups = [ "wheel" "video" "audio" "dialout" ];
   };
   services.getty.autologinUser = "iodis";
 
-  # ── X11 ─────────────────────────────────────────────────
-  services.xserver.enable = true;
-  services.xserver.desktopManager.lxqt.enable = true;
-  services.xserver.displayManager.startx.enable = true;
-  services.libinput.enable = true;
-  hardware.graphics.enable = true;
+  # ── Hardware ────────────────────────────────────────────
+  hardware.bluetooth.enable = true;
+  systemd.services.bluetooth.wantedBy = lib.mkForce [ ];
 
-  # ── Packages ────────────────────────────────────────────
-  environment.systemPackages = with pkgs; [
-    firefox
-    git
-  ];
-  environment.variables.EDITOR = "nano";
+  # ── Network ─────────────────────────────────────────────
+  networking.wireless.iwd = { 
+    enable = true;
+    settings.General.EnableNetworkConfiguration = true;
+  };
+  networking.dhcpcd.enable = false;
+
+  # ── Base ────────────────────────────────────────────────
+  networking.hostName = "nixos";
+  time.timeZone = "Asia/Ho_Chi_Minh";
+
+  # ── Boot ────────────────────────────────────────────────
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 5;
+  };
+  boot.loader.efi.canTouchEfiVariables = true;
 
   system.stateVersion = "26.11";
 }
