@@ -8,9 +8,9 @@
 
   # ── Packages ────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
-    firefox brightnessctl
-    appimage-run bluetui
-    git lutris arduino-ide
+    firefox
+    bluetui
+    git
   ];
 
   # ── Input Method ────────────────────────────────────────
@@ -31,7 +31,7 @@
   # ── User ────────────────────────────────────────────────
   users.users.iodis = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "video" "audio" "dialout" ];
+    extraGroups = [ "wheel" "video" "audio" ];
   };
   services.getty.autologinUser = "iodis";
 
