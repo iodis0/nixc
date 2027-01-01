@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 
 {
   # ── Documentation ───────────────────────────────────────
@@ -15,7 +15,6 @@
   programs.command-not-found.enable = false;
   boot.enableContainers = false;
   systemd.coredump.enable = false;
-  services.xserver.excludePackages = [ pkgs.xterm ];
   services.journald.settings.Journal.SystemMaxUse = "100M";
 
   # ── XDG ─────────────────────────────────────────────────
