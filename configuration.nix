@@ -40,12 +40,8 @@
   systemd.services.bluetooth.wantedBy = lib.mkForce [ ];
 
   # ── Network ─────────────────────────────────────────────
-  networking.wireless.iwd = { 
-    enable = true;
-    settings.General.EnableNetworkConfiguration = true;
-  };
-  networking.dhcpcd.enable = false;
-
+  networking.wireless.iwd.enable = true;
+  
   # ── Base ────────────────────────────────────────────────
   networking.hostName = "nixos";
   time.timeZone = "Asia/Ho_Chi_Minh";
